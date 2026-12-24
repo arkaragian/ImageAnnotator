@@ -1,0 +1,166 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TikzImageAnnotator.ViewModels"
+        xmlns:models="using:TikzImageAnnotator.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+        x:Class="TikzImageAnnotator.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Image Annotator"
+        Width="1280" Height="720">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenImageCommand}" />
+        <KeyBinding Gesture="N" Command="{Binding InsertNodeCommand}" />
+        <KeyBinding Gesture="L" Command="{Binding InsertLineCommand}" />
+        <KeyBinding Gesture="R" Command="{Binding InsertRectangleCommand}" />
+        <KeyBinding Gesture="Escape" Command="{Binding CancelInputCommand}" />
+        <KeyBinding Gesture="Delete" Command="{Binding DeleteAnnotationCommand}" />
+        <KeyBinding Gesture="Ctrl+Up" Command="{Binding CanvasTranslateUpCommand}" />
+        <KeyBinding Gesture="Ctrl+Down" Command="{Binding CanvasTranslateDownCommand}" />
+        <KeyBinding Gesture="Ctrl+Left" Command="{Binding CanvasTranslateLeftCommand}" />
+        <KeyBinding Gesture="Ctrl+Right" Command="{Binding CanvasTranslateRightCommand}" />
+        <KeyBinding Gesture="S" Command="{Binding ToggleSnapCommand}" />
+        <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding ZoomInCommand}" />
+        <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding ZoomOutCommand}" />
+        <KeyBinding Gesture="Ctrl+Add" Command="{Binding ZoomInCommand}" />
+        <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding ZoomOutCommand}" />
+    </Window.KeyBindings>
+
+    <Grid RowDefinitions="Auto,5*,*,Auto">
+        <Menu Grid.Row="0">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open Picture" Command="{Binding OpenImageCommand}" InputGesture="Ctrl+O" />
+                <MenuItem Header="_Quit" Click="Exit_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Annotate">
+                <MenuItem Header="Insert _Node" Command="{Binding InsertNodeCommand}" InputGesture="N" />
+                <MenuItem Header="Insert _Line" Command="{Binding InsertLineCommand}" InputGesture="L" />
+                <MenuItem Header="Insert _Rectangle" Command="{Binding InsertRectangleCommand}" InputGesture="R" />
+            </MenuItem>
+
+            <MenuItem Header="_Zoom">
+                <MenuItem Header="In" Command="{Binding ZoomInCommand}" InputGesture="Ctrl+OemPlus" />
+                <MenuItem Header="Out" Command="{Binding ZoomOutCommand}" InputGesture="Ctrl+OemMinus" />
+            </MenuItem>
+
+            <MenuItem Header="_Translate">
+                <MenuItem Header="Translate Up" Command="{Binding TranslateUpCommand}" />
+                <MenuItem Header="Translate Down" Command="{Binding TranslateDownCommand}" />
+                <MenuItem Header="Translate Left" Command="{Binding TranslateLeftCommand}" />
+                <MenuItem Header="Translate Right" Command="{Binding TranslateRightCommand}" />
+            </MenuItem>
+
+            <MenuItem Header="_Canvas">
+                <MenuItem Header="Canvas Translate Up" Command="{Binding CanvasTranslateUpCommand}" />
+                <MenuItem Header="Canvas Translate Down" Command="{Binding CanvasTranslateDownCommand}" />
+                <MenuItem Header="Canvas Translate Left" Command="{Binding CanvasTranslateLeftCommand}" />
+                <MenuItem Header="Canvas Translate Right" Command="{Binding CanvasTranslateRightCommand}" />
+                <MenuItem Header="_Snap" ToggleType="CheckBox" IsChecked="{Binding IsSnapEnabled, Mode=TwoWay}" />
+            </MenuItem>
+
+            <MenuItem Header="T_heme">
+                <MenuItem Header="_Default" ToggleType="Radio" GroupName="Theme" IsChecked="True" Tag="Default" Click="ThemeMenuItem_Click" />
+                <MenuItem Header="_Light" ToggleType="Radio" GroupName="Theme" Tag="Light" Click="ThemeMenuItem_Click" />
+                <MenuItem Header="_Dark" ToggleType="Radio" GroupName="Theme" Tag="Dark" Click="ThemeMenuItem_Click" />
+            </MenuItem>
+        </Menu>
+
+        <Grid Grid.Row="1" ColumnDefinitions="150,5,*">
+            <DockPanel Grid.Column="0">
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Annotations"
+                           Background="Gray"
+                           Padding="6,4" />
+                <ListBox Name="AnnotationList"
+                         ItemsSource="{Binding Annotations}"
+                         SelectedItem="{Binding SelectedAnnotation}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:IAnnotation">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns" HorizontalAlignment="Stretch" />
+
+            <Border Name="ViewportBorder"
+                    Grid.Column="2"
+                    ClipToBounds="True"
+                    Background="Transparent"
+                    PointerWheelChanged="ViewportBorder_PointerWheelChanged">
+                <Grid Name="GridRowContainer"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      RenderTransformOrigin="0,0">
+                    <Grid.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="{Binding ZoomScale}" ScaleY="{Binding ZoomScale}" />
+                            <TranslateTransform X="{Binding PanX}" Y="{Binding PanY}" />
+                        </TransformGroup>
+                    </Grid.RenderTransform>
+
+                    <Image Name="ImageDisplayControl"
+                           Source="{Binding Image}"
+                           Stretch="Uniform" />
+
+                    <Canvas Name="GridCanvas"
+                            Background="Transparent"
+                            IsHitTestVisible="False" />
+
+                    <Canvas Name="AnnotationCanvas"
+                            Background="Transparent"
+                            Cursor="Cross"
+                            PointerPressed="AnnotationCanvas_PointerPressed"
+                            PointerMoved="AnnotationCanvas_PointerMoved"
+                            SizeChanged="AnnotationCanvas_SizeChanged" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBox Name="CodeText"
+                 Grid.Row="2"
+                 Text="{Binding GeneratedCode}"
+                 FontSize="12"
+                 AcceptsReturn="True"
+                 IsReadOnly="True" />
+
+        <Border Grid.Row="3" Padding="8,4">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <TextBlock Text="{Binding ImageDisplayPath}" />
+                <TextBlock Text="{Binding StatusMessage}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="Cursor X:" />
+                    <TextBlock Text="{Binding CursorPosition.X, StringFormat='{}{0:0}'}" />
+                    <TextBlock Text="Cursor Y:" />
+                    <TextBlock Text="{Binding CursorPosition.Y, StringFormat='{}{0:0}'}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="Norm X:" />
+                    <TextBlock Text="{Binding NormalizedCursorX, StringFormat='{}{0:0.00}'}" />
+                    <TextBlock Text="Norm Y:" />
+                    <TextBlock Text="{Binding NormalizedCursorY, StringFormat='{}{0:0.00}'}" />
+                    <TextBlock Text="Snap:" />
+                    <TextBlock Text="{Binding IsSnapEnabled}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="Window Width:" />
+                    <TextBlock Text="{Binding $parent[Window].Bounds.Width, StringFormat='{}{0:0}'}" />
+                    <TextBlock Text="Window Height:" />
+                    <TextBlock Text="{Binding $parent[Window].Bounds.Height, StringFormat='{}{0:0}'}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

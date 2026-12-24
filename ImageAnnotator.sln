@@ -18,6 +18,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "libTikz", "libTikz", "{6B2F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "libTikz", "libTikz\libTikz\libTikz.csproj", "{3A53516E-BE1C-4035-8385-B0957793764B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TikzImageAnnotator", "TikzImageAnnotator\TikzImageAnnotator.csproj", "{8A4EA73B-1FB1-4640-9578-128EDCAA4360}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -76,6 +78,18 @@ Global
 		{3A53516E-BE1C-4035-8385-B0957793764B}.Release|x64.Build.0 = Release|Any CPU
 		{3A53516E-BE1C-4035-8385-B0957793764B}.Release|x86.ActiveCfg = Release|Any CPU
 		{3A53516E-BE1C-4035-8385-B0957793764B}.Release|x86.Build.0 = Release|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Debug|x64.Build.0 = Debug|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Debug|x86.Build.0 = Debug|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Release|x64.ActiveCfg = Release|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Release|x64.Build.0 = Release|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Release|x86.ActiveCfg = Release|Any CPU
+		{8A4EA73B-1FB1-4640-9578-128EDCAA4360}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
