@@ -96,6 +96,10 @@
                     Grid.Column="2"
                     ClipToBounds="True"
                     Background="Transparent"
+                    BorderBrush="{DynamicResource ControlStrongStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Margin="4"
                     PointerWheelChanged="ViewportBorder_PointerWheelChanged">
                 <Grid Name="GridRowContainer"
                       HorizontalAlignment="Center"
